@@ -1,0 +1,6 @@
+frontier_explorer_node:
+  ros__parameters:
+    map_topic: "/map"
+    robot_base_frame: "base_footprint"
+    exploration_frequency_hz: 1.0
+    suppression_seconds: 30.0
