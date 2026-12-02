@@ -28,6 +28,7 @@ def launch_setup(context, *args, **kwargs):
 
     bridge_yaml = os.path.join(bringup_pkg, 'config', 'bridge.yaml')
     ekf_yaml    = os.path.join(bringup_pkg, 'config', 'ekf.yaml')
+    rviz_cfg    = os.path.join(desc_pkg, 'rviz', 'robot.rviz')
 
     gz_sim = ExecuteProcess(cmd=['gz', 'sim', '-r', world], output='screen')
 
@@ -63,6 +64,7 @@ def launch_setup(context, *args, **kwargs):
     if use_rviz.lower() == 'true':
         actions.append(Node(
             package='rviz2', executable='rviz2', name='rviz2',
+            arguments=['-d', rviz_cfg],
             parameters=[{'use_sim_time': True}], output='screen',
         ))
     return actions
