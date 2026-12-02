@@ -57,7 +57,7 @@ def launch_setup(context, *args, **kwargs):
 
     actions = [
         gz_sim,
-        TimerAction(period=2.0, actions=[robot_launch, bridge]),
+        TimerAction(period=5.0, actions=[robot_launch, bridge]),
         TimerAction(period=3.0, actions=[ekf]),
     ]
 

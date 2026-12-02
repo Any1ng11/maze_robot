@@ -88,6 +88,11 @@ void MazeGenerator::exportSdfWorld(const Maze & maze, const std::string & path) 
   out << "<?xml version=\"1.0\"?>\n";
   out << "<sdf version=\"1.9\">\n";
   out << "<world name=\"maze_world\">\n";
+  out << "  <scene>\n";
+  out << "    <ambient>0.6 0.6 0.6 1</ambient>\n";
+  out << "    <background>0.7 0.7 0.7 1</background>\n";
+  out << "    <shadows>false</shadows>\n";
+  out << "  </scene>\n";
   out << "  <physics name=\"1ms\" type=\"ignored\">\n";
   out << "    <max_step_size>0.001</max_step_size>\n";
   out << "    <real_time_factor>1.0</real_time_factor>\n";
@@ -115,7 +120,8 @@ void MazeGenerator::exportSdfWorld(const Maze & maze, const std::string & path) 
   out << "      </collision>\n";
   out << "      <visual name=\"visual\">\n";
   out << "        <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>\n";
-  out << "        <material><ambient>0.9 0.9 0.9 1</ambient></material>\n";
+  out << "        <material><ambient>0.8 0.8 0.8 1</ambient>"
+         "<diffuse>0.9 0.9 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular></material>\n";
   out << "      </visual>\n";
   out << "    </link>\n";
   out << "  </model>\n";
@@ -145,7 +151,8 @@ void MazeGenerator::exportSdfWorld(const Maze & maze, const std::string & path) 
           << sx << " " << sy << " " << params_.wall_height << "</size></box></geometry></collision>\n";
       out << "      <visual name=\"v\"><geometry><box><size>"
           << sx << " " << sy << " " << params_.wall_height << "</size></box></geometry>\n";
-      out << "        <material><ambient>0.5 0.5 0.5 1</ambient></material>\n";
+      out << "        <material><ambient>0.5 0.5 0.5 1</ambient>"
+             "<diffuse>0.6 0.6 0.6 1</diffuse><specular>0.1 0.1 0.1 1</specular></material>\n";
       out << "      </visual>\n";
       out << "    </link>\n";
       out << "  </model>\n";
@@ -173,7 +180,8 @@ void MazeGenerator::exportSdfWorld(const Maze & maze, const std::string & path) 
           << sx << " " << sy << " " << params_.wall_height << "</size></box></geometry></collision>\n";
       out << "      <visual name=\"v\"><geometry><box><size>"
           << sx << " " << sy << " " << params_.wall_height << "</size></box></geometry>\n";
-      out << "        <material><ambient>0.5 0.5 0.5 1</ambient></material>\n";
+      out << "        <material><ambient>0.5 0.5 0.5 1</ambient>"
+             "<diffuse>0.6 0.6 0.6 1</diffuse><specular>0.1 0.1 0.1 1</specular></material>\n";
       out << "      </visual>\n";
       out << "    </link>\n";
       out << "  </model>\n";
